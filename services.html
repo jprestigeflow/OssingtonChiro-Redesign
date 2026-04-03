@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Ossington Chiropractic & Rehabilitation</title>
+  <meta name="description" content="18 specialist services delivered by 14 expert practitioners at Ossington Chiropractic & Rehabilitation. Chiropractic, physiotherapy, massage, acupuncture, and more in Toronto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --dark:    #0B1C19;
+      --dark-2:  #122620;
+      --cream:   #F5F0E8;
+      --cream-2: #EDE8DF;
+      --gold:    #B8935A;
+      --gold-lt: #D4B280;
+      --white:   #FFFFFF;
+      --text:    #1A1A1A;
+      --muted:   #6B6B6B;
+      --border:  #DDD8CF;
+      --nav-h:   70px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+    ul { list-style: none; }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+    .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+    .font-inter    { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(11, 28, 25, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(184, 147, 90, 0.15);
+      display: flex;
+      align-items: center;
+    }
+    .nav__inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .nav__logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav__links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(245, 240, 232, 0.75);
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .nav__links a:hover {
+      color: var(--cream);
+      background: rgba(255,255,255,0.06);
+    }
+    .nav__links a.active {
+      color: var(--gold-lt);
+      background: rgba(184, 147, 90, 0.12);
+    }
+    .nav__cta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 18px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav__cta:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+    /* Hamburger */
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      border-radius: 6px;
+      background: transparent;
+      transition: background 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav__hamburger:hover { background: rgba(255,255,255,0.08); }
+    .nav__hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav__hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav__hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav__hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    /* Fullscreen overlay menu */
+    .nav__overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--dark);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .nav__overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+    .nav__overlay a {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--cream);
+      transition: color 0.2s;
+    }
+    .nav__overlay a:hover, .nav__overlay a.active { color: var(--gold); }
+    .nav__overlay .nav__cta-overlay {
+      margin-top: 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 28px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav__overlay .nav__cta-overlay:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      margin-top: var(--nav-h);
+      position: relative;
+      height: 60vh;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(11, 28, 25, 0.75), rgba(11, 28, 25, 0.75)),
+        url('https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=1920');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      padding: 0 24px;
+      max-width: 760px;
+    }
+    .hero__tag {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(184, 147, 90, 0.5);
+      border-radius: 100px;
+      padding: 5px 16px;
+      margin-bottom: 24px;
+    }
+    .hero__h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero__sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.70);
+      line-height: 1.55;
+    }
+
+    /* ─── FILTER BAR ─────────────────────────────────────────── */
+    .filter-bar {
+      background: var(--cream-2);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 100;
+      padding: 14px 0;
+    }
+    .filter-bar__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      padding: 7px 18px;
+      background: transparent;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .filter-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .filter-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ─── SERVICES GRID ──────────────────────────────────────── */
+    .services-section {
+      background: var(--cream);
+      padding: 72px 0 80px;
+    }
+    .services-section__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+      border-left: 3px solid transparent;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 32px rgba(11, 28, 25, 0.10);
+      border-color: var(--border);
+      border-left-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .service-card.hidden {
+      display: none;
+    }
+    .service-card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--cream);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+    .service-card__icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .service-card__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .service-card__name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .badge-new {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--gold);
+      border-radius: 100px;
+      padding: 3px 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .service-card__desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .service-card__price {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── PRICING TABLE ──────────────────────────────────────── */
+    .pricing-section {
+      background: var(--white);
+      padding: 80px 0;
+    }
+    .pricing-section__inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .section-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .section-h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 48px;
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .pricing-table thead th {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: left;
+      padding: 0 0 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .pricing-table thead th:last-child { text-align: right; }
+    .pricing-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .pricing-table tbody tr:hover { background: var(--cream); }
+    .pricing-table tbody td {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      padding: 16px 0;
+      vertical-align: top;
+    }
+    .pricing-table tbody td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .pricing-table .row-note {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .pricing-table .included {
+      font-size: 13px;
+      font-weight: 500;
+      color: #3A7A5A;
+      font-style: italic;
+    }
+    .pricing-note {
+      margin-top: 28px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .pricing-note strong { color: var(--text); font-weight: 600; }
+
+    /* ─── INSURANCE STRIP ────────────────────────────────────── */
+    .insurance-section {
+      background: var(--cream-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0;
+    }
+    .insurance-section__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      text-align: center;
+    }
+    .insurance-section__icon {
+      width: 52px;
+      height: 52px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .insurance-section__icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .insurance-section__h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .insurance-section__text {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.65;
+    }
+    .insurance-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .insurance-pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 7px 18px;
+    }
+    .insurance-pill.more {
+      color: var(--muted);
+      font-style: italic;
+      background: transparent;
+      border-color: transparent;
+    }
+
+    /* ─── BOOKING CTA ────────────────────────────────────────── */
+    .booking-cta {
+      background: var(--dark);
+      padding: 96px 0;
+      text-align: center;
+    }
+    .booking-cta__inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .booking-cta__eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .booking-cta__h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .booking-cta__sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      color: rgba(245, 240, 232, 0.60);
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+    .booking-cta__actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      background: var(--gold);
+      border-radius: 10px;
+      padding: 14px 28px;
+      letter-spacing: 0.01em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-gold:hover {
+      background: var(--gold-lt);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(245, 240, 232, 0.75);
+      border: 1.5px solid rgba(245, 240, 232, 0.25);
+      border-radius: 10px;
+      padding: 13px 24px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+      color: var(--cream);
+      border-color: rgba(245, 240, 232, 0.60);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 64px 0 32px;
+    }
+    .footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__brand-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .footer__brand-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: rgba(245, 240, 232, 0.50);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .footer__contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: rgba(245, 240, 232, 0.65);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .footer__contact-item svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .footer__contact-item a { color: inherit; transition: color 0.2s; }
+    .footer__contact-item a:hover { color: var(--gold-lt); }
+    .footer__col-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.35);
+      margin-bottom: 20px;
+    }
+    .footer__col-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer__col-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: rgba(245, 240, 232, 0.65);
+      transition: color 0.2s;
+      line-height: 1.4;
+    }
+    .footer__col-links a:hover { color: var(--gold-lt); }
+    .footer__hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: rgba(245, 240, 232, 0.65);
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+    .footer__hours-row span:first-child { color: rgba(245, 240, 232, 0.45); }
+    .footer__bottom {
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer__bottom-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: rgba(245, 240, 232, 0.35);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .footer__grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      .nav__links, .nav__cta { display: none; }
+      .nav__hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .filter-bar__inner { gap: 8px; }
+      .filter-pill { font-size: 12px; padding: 6px 14px; }
+      .hero__sub { font-size: 16px; }
+      .pricing-section__inner { padding: 0 20px; }
+      .pricing-table tbody td { font-size: 14px; }
+      .booking-cta__actions { flex-direction: column; align-items: stretch; text-align: center; }
+      .btn-gold, .btn-ghost { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      .footer__grid { grid-template-columns: 1fr; gap: 32px; }
+      .services-section__inner { padding: 0 20px; }
+      .section-h2 { margin-bottom: 32px; }
+    }
+
+    /* ─── SKIP LINK (accessibility) ─────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 9999;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 6px;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* Focus-visible ring */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="OCR — Ossington Chiropractic & Rehabilitation">OCR</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" class="active" aria-current="page">Services</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="book.html">Book</a></li>
+      </ul>
+      <a href="https://ossingtonchiro.janeapp.com/" class="nav__cta" target="_blank" rel="noopener noreferrer">Book Online →</a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="nav__overlay" id="nav-overlay" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <a href="index.html">Home</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="team.html">Team</a>
+    <a href="about.html">About</a>
+    <a href="book.html">Book</a>
+    <a href="https://ossingtonchiro.janeapp.com/" class="nav__cta-overlay" target="_blank" rel="noopener noreferrer">Book Online →</a>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ═══ HERO ═══════════════════════════════════════════════════ -->
+    <section class="hero" aria-labelledby="hero-h1">
+      <div class="hero__bg" role="img" aria-label="Chiropractic treatment session"></div>
+      <div class="hero__content">
+        <span class="hero__tag">Our Services</span>
+        <h1 class="hero__h1" id="hero-h1">Everything you need,<br>under one roof.</h1>
+        <p class="hero__sub">18 specialist services delivered by 14 expert practitioners.</p>
+      </div>
+    </section>
+
+    <!-- ═══ FILTER BAR ══════════════════════════════════════════════ -->
+    <div class="filter-bar" role="navigation" aria-label="Filter services by category">
+      <div class="filter-bar__inner">
+        <button class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-pill" data-filter="chiropractic" aria-pressed="false">Chiropractic</button>
+        <button class="filter-pill" data-filter="physiotherapy" aria-pressed="false">Physiotherapy</button>
+        <button class="filter-pill" data-filter="massage & manual" aria-pressed="false">Massage &amp; Manual</button>
+        <button class="filter-pill" data-filter="mind & wellness" aria-pressed="false">Mind &amp; Wellness</button>
+        <button class="filter-pill" data-filter="specialty" aria-pressed="false">Specialty</button>
+      </div>
+    </div>
+
+    <!-- ═══ SERVICES GRID ═══════════════════════════════════════════ -->
+    <section class="services-section" aria-labelledby="services-heading">
+      <div class="services-section__inner">
+        <h2 id="services-heading" class="sr-only">All Services</h2>
+
+        <div class="services-grid" id="services-grid" role="list">
+
+          <!-- 1. Chiropractic Care -->
+          <article class="service-card reveal" data-cat="chiropractic" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C12 2 9 5.5 9 9c0 2.5 1.5 4.5 3 5.5 1.5-1 3-3 3-5.5C15 5.5 12 2 12 2z"/>
+                <path d="M12 14.5v7.5"/>
+                <path d="M9.5 17h5M10 19.5h4"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Chiropractic Care</h3>
+            </div>
+            <p class="service-card__desc">Evidence-based spinal manipulation, ART®, acupuncture, and exercise therapy targeting pain at its source. Our chiropractors build a care plan around your specific mechanics and goals — not a one-size-fits-all protocol.</p>
+            <div class="service-card__price">Initial assessment $155 &nbsp;·&nbsp; Treatment $72</div>
+          </article>
+
+          <!-- 2. Physiotherapy -->
+          <article class="service-card reveal" data-cat="physiotherapy" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="5" r="2"/>
+                <path d="M12 7v6l-3 3M12 13l3 3M8 11h8"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Physiotherapy</h3>
+            </div>
+            <p class="service-card__desc">Targeted rehabilitation for musculoskeletal injuries, post-surgical recovery, and chronic conditions. Evidence-based assessments followed by hands-on treatment and progressive exercise programming — personalized to return you to full function.</p>
+            <div class="service-card__price">Initial assessment $155 &nbsp;·&nbsp; Treatment $72</div>
+          </article>
+
+          <!-- 3. Pelvic Health Physiotherapy -->
+          <article class="service-card reveal" data-cat="physiotherapy" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 6c0-2.2 1.8-4 4-4s4 1.8 4 4"/>
+                <path d="M6 10h12v2a6 6 0 01-12 0v-2z"/>
+                <path d="M9 14v6M15 14v6M9 19h6"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Pelvic Health Physiotherapy</h3>
+            </div>
+            <p class="service-card__desc">Specialized care for pelvic floor dysfunction, incontinence, pre/postnatal pelvic pain, and diastasis recti. Internal and external assessment in a private, respectful setting. Provided by Natalie Di Croce, Certified Pelvic Health Physiotherapist.</p>
+          </article>
+
+          <!-- 4. Acupuncture -->
+          <article class="service-card reveal" data-cat="specialty" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="12" y1="2" x2="12" y2="22"/>
+                <path d="M9 5l3-3 3 3"/>
+                <circle cx="12" cy="13" r="1.5"/>
+                <path d="M8 9h8M7 17h10"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Acupuncture</h3>
+            </div>
+            <p class="service-card__desc">Fine needle therapy for pain relief, stress reduction, hormonal balance, and targeted tissue healing. Sessions range from 20 to 60 minutes and can be integrated with chiropractic or physiotherapy treatment.</p>
+            <div class="service-card__price">Treatment from $68</div>
+          </article>
+
+          <!-- 5. RMT -->
+          <article class="service-card reveal" data-cat="massage & manual" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 9c0-3.3-2.7-6-6-6S6 5.7 6 9"/>
+                <path d="M4 13c0-1.1.9-2 2-2h12a2 2 0 012 2v4a5 5 0 01-5 5H9a5 5 0 01-5-5v-4z"/>
+                <path d="M9 15v2M15 15v2"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Registered Massage Therapy (RMT)</h3>
+            </div>
+            <p class="service-card__desc">Swedish, deep tissue, hot stone, and myofascial techniques by fully Registered Massage Therapists. Sessions from 30 to 90 minutes — receipts provided for insurance reimbursement.</p>
+            <div class="service-card__price">30–90 min sessions available</div>
+          </article>
+
+          <!-- 6. Manual Osteopathy — NEW -->
+          <article class="service-card reveal" data-cat="massage & manual" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3c0 0-4 3.5-4 9s4 9 4 9"/>
+                <path d="M12 3c0 0 4 3.5 4 9s-4 9-4 9"/>
+                <path d="M3 12h18"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Manual Osteopathy</h3>
+              <span class="badge-new">New</span>
+            </div>
+            <p class="service-card__desc">Whole-body structural assessment and gentle manual therapy addressing fascial restrictions, joint alignment, and the body's self-healing mechanisms. A deeply integrative approach to pain and dysfunction. Alessandro Cavaglià, DOMP.</p>
+          </article>
+
+          <!-- 7. Holistic Nutrition — NEW -->
+          <article class="service-card reveal" data-cat="mind & wellness" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Holistic Nutrition</h3>
+              <span class="badge-new">New</span>
+            </div>
+            <p class="service-card__desc">Root-cause nutrition counselling addressing digestion, energy, hormones, and long-term wellbeing. Non-restrictive, sustainable, and personalized to your biochemistry and lifestyle. Kristin Racine, RHN.</p>
+          </article>
+
+          <!-- 8. Weight Management Coaching -->
+          <article class="service-card reveal" data-cat="mind & wellness" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M3 17l4-8 4 4 4-6 4 10"/>
+                <line x1="3" y1="21" x2="21" y2="21"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Weight Management Coaching</h3>
+            </div>
+            <p class="service-card__desc">Evidence-based coaching combining structured nutrition guidance, daily accountability, and mindset work for lasting results. Over 1,000 clients supported across 27 countries. Gil Mesina.</p>
+          </article>
+
+          <!-- 9. Psychotherapy -->
+          <article class="service-card reveal" data-cat="mind & wellness" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Psychotherapy</h3>
+            </div>
+            <p class="service-card__desc">One-on-one talk therapy for anxiety, depression, PTSD, trauma, and injury-related emotional recovery. 60-minute sessions available in-person or virtually. Beth Cruchley, RP.</p>
+            <div class="service-card__price">60-min sessions &nbsp;·&nbsp; In-person or virtual</div>
+          </article>
+
+          <!-- 10. Fascial Stretch Therapy -->
+          <article class="service-card reveal" data-cat="massage & manual" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="5" r="2"/>
+                <path d="M5 8c2 0 4 1 5 3l2 5-3 5"/>
+                <path d="M19 8c-2 0-4 1-5 3l-2 5 3 5"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Fascial Stretch Therapy™</h3>
+            </div>
+            <p class="service-card__desc">Practitioner-led whole-body stretching system targeting fascia and connective tissue to dramatically improve mobility, reduce pain, and boost athletic performance. Ronald Boado, FST Level 2 Certified.</p>
+          </article>
+
+          <!-- 11. ART -->
+          <article class="service-card reveal" data-cat="specialty" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M14 3l7 7-10 10-7-7z"/>
+                <path d="M3 21l4-4M7 3l4 4"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Active Release Technique® (ART)</h3>
+            </div>
+            <p class="service-card__desc">Patented 500-movement system treating scar tissue, muscle adhesions, and nerve compression. Produces rapid results for sports injuries and chronic pain conditions. Performed by certified practitioners.</p>
+            <div class="service-card__price"><span class="included">Included at no extra charge when time allows</span></div>
+          </article>
+
+          <!-- 12. Shockwave -->
+          <article class="service-card reveal" data-cat="specialty" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Shockwave Therapy</h3>
+            </div>
+            <p class="service-card__desc">High-energy acoustic wave therapy for plantar fasciitis, tendinopathy, rotator cuff injuries, and calcific conditions. Clinically proven to stimulate healing in stubborn, chronic soft tissue injuries. Typically 3–5 sessions.</p>
+            <div class="service-card__price">Add-on to existing appointment from $50</div>
+          </article>
+
+          <!-- 13. Custom Orthotics -->
+          <article class="service-card reveal" data-cat="specialty" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 20h16a1 1 0 000-2H4a1 1 0 000 2z"/>
+                <path d="M5 18c0-5 1.5-8 4-10 1.5-1.2 3-1.5 4-1 1.5.7 3 3 4 6l1 5"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Custom Orthotics</h3>
+            </div>
+            <p class="service-card__desc">Custom-fitted orthotic insoles prescribed by Dr. Glenn Uy, co-founder of DanceFeet Custom Orthotics. Full biomechanical gait assessment followed by precision casting and fabrication.</p>
+            <div class="service-card__price">Gait assessment $98 &nbsp;·&nbsp; Orthotics $500/pair</div>
+          </article>
+
+          <!-- 14. Cupping -->
+          <article class="service-card reveal" data-cat="massage & manual" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M7 8a5 5 0 0110 0v1a5 5 0 01-5 5 5 5 0 01-5-5V8z"/>
+                <path d="M12 14v7M9 21h6"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Cupping Therapy</h3>
+            </div>
+            <p class="service-card__desc">Suction-based therapy improving local circulation, releasing deep muscle tension, and reducing inflammation. Can be added to chiropractic, massage, acupuncture, or physiotherapy appointments.</p>
+            <div class="service-card__price"><span class="included">Included at no extra charge as an add-on</span></div>
+          </article>
+
+          <!-- 15. Webster Technique -->
+          <article class="service-card reveal" data-cat="chiropractic" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2c-2 3-3 6-3 9a3 3 0 006 0c0-3-1-6-3-9z"/>
+                <path d="M8 14c-1.5 1-2.5 2.5-3 4h14c-.5-1.5-1.5-3-3-4"/>
+                <path d="M8 18v3M16 18v3"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Webster Technique</h3>
+            </div>
+            <p class="service-card__desc">Specialized prenatal chiropractic technique to relieve sacral tension, optimize pelvic alignment, and support fetal positioning. Gentle, safe, and rotation-free — suitable throughout all trimesters.</p>
+          </article>
+
+          <!-- 16. IASTM -->
+          <article class="service-card reveal" data-cat="specialty" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 20l16-16"/>
+                <path d="M14 4l6 6-2 2-6-6 2-2z"/>
+                <path d="M4 20l4-4"/>
+                <circle cx="5.5" cy="18.5" r="1.5"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Soft Tissue Mobilization / IASTM</h3>
+            </div>
+            <p class="service-card__desc">Graston-style instrument-assisted technique breaking down fascial restrictions and scar tissue to restore full range of motion and accelerate tissue healing. Available with any practitioner.</p>
+            <div class="service-card__price"><span class="included">Included at no extra charge</span></div>
+          </article>
+
+          <!-- 17. Pain Relief Programs -->
+          <article class="service-card reveal" data-cat="specialty" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M9 12l2 2 4-4"/>
+                <path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Pain Relief Programs</h3>
+            </div>
+            <p class="service-card__desc">Multi-modal acute and chronic pain management combining manual therapy, acupuncture, electrostimulation, K-taping, and rehabilitative exercise. Each program is fully customized for the patient's condition and recovery timeline.</p>
+          </article>
+
+          <!-- 18. Physiotherapy Dry Needling -->
+          <article class="service-card reveal" data-cat="physiotherapy" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="12" y1="3" x2="12" y2="21"/>
+                <path d="M8 6l4-3 4 3"/>
+                <path d="M9 10h6M10 14h4"/>
+              </svg>
+            </div>
+            <div class="service-card__header">
+              <h3 class="service-card__name">Physiotherapy Dry Needling</h3>
+            </div>
+            <p class="service-card__desc">Intramuscular stimulation (IMS) targeting trigger points and movement pattern dysfunction to release deep muscular tension and restore neurological signaling. Available with physio residents Pauline Fortsas and Austin Macpherson.</p>
+          </article>
+
+        </div><!-- /services-grid -->
+      </div>
+    </section>
+
+    <!-- ═══ PRICING TABLE ════════════════════════════════════════════ -->
+    <section class="pricing-section reveal" aria-labelledby="pricing-heading">
+      <div class="pricing-section__inner">
+        <span class="section-eyebrow">Transparent Pricing</span>
+        <h2 class="section-h2" id="pricing-heading">Clear, straightforward pricing.</h2>
+
+        <table class="pricing-table" aria-label="Service pricing">
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col" style="text-align:right;">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                Initial Assessment
+                <span class="row-note">Chiropractic or Physiotherapy</span>
+              </td>
+              <td>$155</td>
+            </tr>
+            <tr>
+              <td>
+                Standard Treatment
+                <span class="row-note">Chiropractic or Physiotherapy</span>
+              </td>
+              <td>$72</td>
+            </tr>
+            <tr>
+              <td>
+                Reassessment
+                <span class="row-note">For patients returning after 6+ months</span>
+              </td>
+              <td>$100</td>
+            </tr>
+            <tr>
+              <td>Acupuncture — 20 min</td>
+              <td>$68</td>
+            </tr>
+            <tr>
+              <td>Acupuncture — 30 min</td>
+              <td>$85</td>
+            </tr>
+            <tr>
+              <td>Acupuncture — 40 min</td>
+              <td>$98</td>
+            </tr>
+            <tr>
+              <td>Acupuncture — 60 min</td>
+              <td>$125</td>
+            </tr>
+            <tr>
+              <td>Gait Assessment</td>
+              <td>$98</td>
+            </tr>
+            <tr>
+              <td>
+                Custom Orthotics
+                <span class="row-note">Prescribed by Dr. Glenn Uy, DanceFeet Custom Orthotics</span>
+              </td>
+              <td>$500 / pair<br><span class="row-note" style="color:var(--muted);">$950 / two pairs</span></td>
+            </tr>
+            <tr>
+              <td>
+                Shockwave Therapy
+                <span class="row-note">Add-on to any existing appointment</span>
+              </td>
+              <td>From $50</td>
+            </tr>
+            <tr>
+              <td>
+                ART® / Cupping / IASTM
+                <span class="row-note">Instrument-assisted and manual add-ons</span>
+              </td>
+              <td><span class="included">Included</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="pricing-note" role="note">
+          <strong>No HST charged on any services.</strong> A receipt is provided after every appointment with all required information for direct reimbursement through your extended health insurer.
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ INSURANCE STRIP ══════════════════════════════════════════ -->
+    <section class="insurance-section reveal" aria-labelledby="insurance-heading">
+      <div class="insurance-section__inner">
+        <div class="insurance-section__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2l7 4v6c0 5-3.5 9.7-7 11C8.5 21.7 5 17 5 12V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <h2 class="insurance-section__h3" id="insurance-heading">Covered by your extended health plan.</h2>
+        <p class="insurance-section__text">Most services at OCR are covered by extended health benefits. We provide a receipt with all required information for direct reimbursement through your insurer — no direct billing required.</p>
+        <div class="insurance-pills" role="list" aria-label="Accepted insurance providers">
+          <span class="insurance-pill" role="listitem">Sun Life</span>
+          <span class="insurance-pill" role="listitem">Manulife</span>
+          <span class="insurance-pill" role="listitem">Great-West Life</span>
+          <span class="insurance-pill" role="listitem">Blue Cross</span>
+          <span class="insurance-pill" role="listitem">Desjardins</span>
+          <span class="insurance-pill" role="listitem">Green Shield</span>
+          <span class="insurance-pill more" role="listitem">And more</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BOOKING CTA ═══════════════════════════════════════════════ -->
+    <section class="booking-cta" aria-labelledby="booking-heading">
+      <div class="booking-cta__inner">
+        <span class="booking-cta__eyebrow">Get Started</span>
+        <h2 class="booking-cta__h2" id="booking-heading">Ready to book?</h2>
+        <p class="booking-cta__sub">Same-week appointments available. Book online in under two minutes, or call us directly to find the right practitioner for your needs.</p>
+        <div class="booking-cta__actions">
+          <a href="https://ossingtonchiro.janeapp.com/" class="btn-gold" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book Online
+          </a>
+          <a href="tel:+16474909873" class="btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            (647) 490-9873
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="footer__inner">
+      <div class="footer__grid">
+
+        <!-- Brand + Contact -->
+        <div>
+          <div class="footer__brand-logo">OCR</div>
+          <p class="footer__brand-desc">Ossington Chiropractic &amp; Rehabilitation — where evidence-based care meets a premium patient experience.</p>
+          <address style="font-style:normal;">
+            <div class="footer__contact-item">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>145 Ossington Avenue<br>Toronto ON M6J 2Z6</span>
+            </div>
+            <div class="footer__contact-item">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              <a href="tel:+16474909873">(647) 490-9873</a>
+            </div>
+            <div class="footer__contact-item">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:info@ossingtonchiro.ca">info@ossingtonchiro.ca</a>
+            </div>
+          </address>
+        </div>
+
+        <!-- Services Links -->
+        <nav aria-label="Services footer navigation">
+          <div class="footer__col-title">Services</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="services.html">Chiropractic Care</a></li>
+            <li><a href="services.html">Physiotherapy</a></li>
+            <li><a href="services.html">Pelvic Health</a></li>
+            <li><a href="services.html">Massage Therapy</a></li>
+            <li><a href="services.html">Acupuncture</a></li>
+            <li><a href="services.html">Manual Osteopathy</a></li>
+            <li><a href="services.html">Custom Orthotics</a></li>
+          </ul>
+        </nav>
+
+        <!-- Clinic Links -->
+        <nav aria-label="Clinic footer navigation">
+          <div class="footer__col-title">Clinic</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">All Services</a></li>
+            <li><a href="book.html">Book an Appointment</a></li>
+            <li><a href="https://ossingtonchiro.janeapp.com/" target="_blank" rel="noopener noreferrer">Patient Portal</a></li>
+          </ul>
+        </nav>
+
+        <!-- Hours -->
+        <div>
+          <div class="footer__col-title">Clinic Hours</div>
+          <div class="footer__hours-row"><span>Mon – Thu</span><span>8:00 am – 8:00 pm</span></div>
+          <div class="footer__hours-row"><span>Friday</span><span>8:00 am – 7:00 pm</span></div>
+          <div class="footer__hours-row"><span>Saturday</span><span>9:00 am – 3:00 pm</span></div>
+          <div class="footer__hours-row"><span>Sunday</span><span>10:00 am – 3:00 pm</span></div>
+        </div>
+
+      </div><!-- /footer__grid -->
+
+      <div class="footer__bottom">
+        <p class="footer__bottom-text">&copy; 2024 Ossington Chiropractic &amp; Rehabilitation. All rights reserved.</p>
+        <p class="footer__bottom-text">145 Ossington Ave, Toronto ON</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── VISUALLY HIDDEN UTILITY ─────────────────────────────────── -->
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <!-- ═══ JS ═════════════════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    // ── Mobile Nav ─────────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const overlay   = document.getElementById('nav-overlay');
+    let menuOpen    = false;
+
+    function openMenu() {
+      menuOpen = true;
+      overlay.classList.add('open');
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'Close menu');
+      document.body.style.overflow = 'hidden';
+      // Trap focus inside overlay
+      overlay.querySelector('a').focus();
+    }
+
+    function closeMenu() {
+      menuOpen = false;
+      overlay.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open menu');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuOpen) closeMenu();
+    });
+
+    // ── Category Filter ─────────────────────────────────────────────
+    const pills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.service-card');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        // Update active pill
+        pills.forEach(p => {
+          p.classList.remove('active');
+          p.setAttribute('aria-pressed', 'false');
+        });
+        pill.classList.add('active');
+        pill.setAttribute('aria-pressed', 'true');
+
+        const filter = pill.dataset.filter;
+
+        cards.forEach(card => {
+          if (filter === 'all') {
+            card.classList.remove('hidden');
+          } else {
+            const cat = card.dataset.cat;
+            if (cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          }
+        });
+
+        // Re-trigger reveal for newly visible cards
+        requestAnimationFrame(() => {
+          cards.forEach(card => {
+            if (!card.classList.contains('hidden') && !card.classList.contains('visible')) {
+              card.classList.add('visible');
+            }
+          });
+        });
+      });
+    });
+
+    // ── Scroll Reveal ───────────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Stagger delay for grid cards
+          const siblings = Array.from(entry.target.parentElement.children).filter(
+            el => el.classList.contains('reveal') && !el.classList.contains('hidden')
+          );
+          const idx = siblings.indexOf(entry.target);
+          entry.target.style.transitionDelay = Math.min(idx * 60, 300) + 'ms';
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ── Keyboard navigation for filter pills ───────────────────────
+    const pillList = Array.from(pills);
+    pills.forEach((pill, i) => {
+      pill.addEventListener('keydown', (e) => {
+        let target = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          target = pillList[(i + 1) % pillList.length];
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          target = pillList[(i - 1 + pillList.length) % pillList.length];
+        }
+        if (target) {
+          e.preventDefault();
+          target.focus();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

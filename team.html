@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team — Ossington Chiropractic & Rehabilitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #0B1C19;
+      --dark-2: #122620;
+      --cream: #F5F0E8;
+      --cream-2: #EDE8DF;
+      --gold: #B8935A;
+      --gold-lt: #D4B280;
+      --white: #FFFFFF;
+      --text: #1A1A1A;
+      --muted: #6B6B6B;
+      --border: #DDD8CF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 70px;
+      background: rgba(11,28,25,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      gap: 40px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .nav-cta {
+      flex-shrink: 0;
+      padding: 9px 20px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold) !important;
+      border-radius: 6px;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--dark) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      margin-left: auto;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a.active { color: var(--gold); }
+
+    .mobile-menu-close {
+      position: absolute;
+      top: 24px; right: 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--white);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 65vh;
+      min-height: 480px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&cs=tinysrgb&w=1920');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11,28,25,0.75);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 24px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(184,147,90,0.4);
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 64px);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 700px;
+    }
+
+    .hero-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ===== DEPT TABS ===== */
+    .tabs-bar {
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 70px;
+      z-index: 100;
+    }
+
+    .tabs-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-inner::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 18px 24px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ===== TEAM GRID ===== */
+    .team-section {
+      background: var(--white);
+      padding: 80px 40px;
+    }
+
+    .team-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .team-card {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+
+    .team-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    }
+
+    .team-card.hidden { display: none; }
+
+    .card-photo-wrap {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    .card-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .team-card:hover .card-photo-wrap img {
+      transform: scale(1.04);
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,28,25,0.88) 0%, rgba(11,28,25,0.0) 45%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .team-card:hover .card-overlay { opacity: 1; }
+
+    .bio-preview {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.55;
+    }
+
+    .card-info {
+      padding: 18px 20px 20px;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+      line-height: 1.2;
+    }
+
+    .card-role {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .card-creds {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== VALUES STRIP ===== */
+    .values-strip {
+      background: var(--dark);
+      padding: 80px 40px;
+    }
+
+    .values-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      text-align: center;
+    }
+
+    .value-item {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 72px 40px 40px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.4fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .footer-contact-item svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .footer-col-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-hours {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .hour-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .hour-row span:first-child { color: rgba(255,255,255,0.45); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .team-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .values-inner { gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .team-section { padding: 60px 20px; }
+      .values-strip { padding: 60px 20px; }
+      .values-inner { grid-template-columns: 1fr; gap: 28px; }
+      .tabs-inner { padding: 0 20px; }
+      .footer { padding: 56px 20px 32px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .team-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .card-name { font-size: 15px; }
+      .card-info { padding: 14px 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="OCR Home">OCR</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="team.html" class="active" aria-current="page">Team</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="https://ossingtonchiro.janeapp.com/" class="nav-cta" target="_blank" rel="noopener">Book Online &rarr;</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="mobile-menu-close" id="mobileClose" aria-label="Close menu">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M6 6l16 16M22 6L6 22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="team.html" class="active">Team</a>
+    <a href="about.html">About</a>
+    <a href="book.html">Book</a>
+    <a href="https://ossingtonchiro.janeapp.com/" target="_blank" rel="noopener" style="color:var(--gold)">Book Online &rarr;</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Page hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="tag">Our Practitioners</div>
+      <h1>The people behind your recovery.</h1>
+      <p class="hero-sub">14 licensed specialists. One shared commitment.</p>
+    </div>
+  </section>
+
+  <!-- DEPT TABS -->
+  <div class="tabs-bar" role="tablist" aria-label="Filter by department">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="tab-btn" data-filter="chiropractors" role="tab" aria-selected="false">Chiropractors</button>
+      <button class="tab-btn" data-filter="physiotherapy" role="tab" aria-selected="false">Physiotherapy</button>
+      <button class="tab-btn" data-filter="massage-manual" role="tab" aria-selected="false">Massage &amp; Manual</button>
+      <button class="tab-btn" data-filter="mind-wellness" role="tab" aria-selected="false">Mind &amp; Wellness</button>
+    </div>
+  </div>
+
+  <!-- TEAM GRID -->
+  <section class="team-section" aria-label="Team members">
+    <div class="team-grid" id="teamGrid">
+
+      <!-- CHIROPRACTORS -->
+      <article class="team-card reveal" data-dept="chiropractors">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Dr. Glenn Paul Uy, DC" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">Licensed since 2005, CMCC. Full-body ART&reg; provider. Co-founder of DanceFeet Custom Orthotics. Competitive salsa dancer. Languages: English, Tagalog.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Dr. Glenn Paul Uy, DC</h3>
+          <p class="card-role">Chiropractor &amp; Owner</p>
+          <p class="card-creds">CMCC &middot; ART&reg; Provider &middot; Licensed 2005</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="chiropractors">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Dr. Daniel Birch, DC" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">CMCC graduate 2015. BSc Kinesiology, SFU. ART&reg; and acupuncture provider. 7+ years clinical experience. Passion for running and sport injury rehab.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Dr. Daniel Birch, DC</h3>
+          <p class="card-role">Chiropractor</p>
+          <p class="card-creds">CMCC &middot; ART&reg; &middot; Acupuncture &middot; BSc Kinesiology SFU</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="chiropractors">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Dr. Melanie Lopes, DC" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">Chiropractor committed to whole-body assessment and evidence-based care. Dedicated to helping patients return to the activities they love.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Dr. Melanie Lopes, DC</h3>
+          <p class="card-role">Chiropractor</p>
+          <p class="card-creds">Doctor of Chiropractic</p>
+        </div>
+      </article>
+
+      <!-- PHYSIOTHERAPY -->
+      <article class="team-card reveal" data-dept="physiotherapy">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/5327656/pexels-photo-5327656.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Diane Kim, PT" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">MSc Physical Therapy, U of T. ART&reg; and acupuncture. Specializes in trauma rehab, post-stroke recovery, sports performance. Languages: Korean.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Diane Kim, PT</h3>
+          <p class="card-role">Physiotherapist</p>
+          <p class="card-creds">MSc Physical Therapy, U of T &middot; ART&reg;</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="physiotherapy">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/5327580/pexels-photo-5327580.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Natalie Di Croce, PT" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">MSc Physiotherapy, Glasgow Caledonian. 10+ years private practice. Certified Pelvic Health Physiotherapist. Currently on maternity leave &mdash; returning September 2026.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Natalie Di Croce, PT</h3>
+          <p class="card-role">Physiotherapist &amp; Pelvic Health Specialist</p>
+          <p class="card-creds">MSc Physiotherapy, Glasgow Caledonian &middot; On Leave</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="physiotherapy">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/4386467/pexels-photo-4386467.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Pauline Fortsas, PT" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">MSc Physiotherapy, McMaster. BSc Kinesiology, Queen&apos;s. Certified in dry needling and NKT Level 1 &amp; 2. Languages: Greek.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Pauline Fortsas, PT</h3>
+          <p class="card-role">Physiotherapy Resident</p>
+          <p class="card-creds">MSc Physiotherapy, McMaster &middot; NKT L1 &amp; L2</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="physiotherapy">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/4226256/pexels-photo-4226256.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Austin Macpherson, PT" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">MSc Physiotherapy, McMaster. NKT Level 1, dry needling certified. Experience with varsity athletes, ultra-marathoners, and post-stroke care.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Austin Macpherson, PT</h3>
+          <p class="card-role">Physiotherapy Resident</p>
+          <p class="card-creds">MSc Physiotherapy, McMaster &middot; NKT L1</p>
+        </div>
+      </article>
+
+      <!-- MASSAGE & MANUAL -->
+      <article class="team-card reveal" data-dept="massage-manual">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/5380665/pexels-photo-5380665.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Ronald Boado, RMT" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">20+ years experience. Certified Fascial Stretch Therapist Level 2. Deep tissue, cupping, hot stone, myofascial. Hyrox competitor. Languages: Tagalog.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Ronald Boado, RMT</h3>
+          <p class="card-role">Senior Massage Therapist &amp; FST Level 2</p>
+          <p class="card-creds">RMT &middot; Fascial Stretch Therapist L2 &middot; 20+ yrs</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="massage-manual">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/5327644/pexels-photo-5327644.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Damara Huynh, RMT" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">Kikkawa College. ART&reg; certified. Specializes in neck/shoulder, headaches, nerve pain. 14 years hospitality background. Languages: Vietnamese.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Damara Huynh, RMT</h3>
+          <p class="card-role">Registered Massage Therapist</p>
+          <p class="card-creds">Kikkawa College &middot; ART&reg; Certified</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="massage-manual">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/5794057/pexels-photo-5794057.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Ke River Fa, R.Ac RMT" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">Acupuncturist, San Diego 2018. RMT, CCMH Toronto 2016. Former clinical work with Chinese national gymnastics team. Languages: Mandarin.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Ke River Fa, R.Ac RMT</h3>
+          <p class="card-role">Registered Acupuncturist &amp; RMT</p>
+          <p class="card-creds">R.Ac &middot; RMT &middot; CCMH Toronto</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="massage-manual">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Alessandro Cavagli&agrave;, DOMP" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">ASOMI College of Sciences, Malta. 5-year program at Academy of Osteopathy, Torino. 1200+ clinical internship hours. OSTCAN member. Languages: Italian.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Alessandro Cavagli&agrave;, DOMP</h3>
+          <p class="card-role">Manual Osteopath</p>
+          <p class="card-creds">DOMP &middot; OSTCAN &middot; 1200+ Internship Hours</p>
+        </div>
+      </article>
+
+      <!-- MIND & WELLNESS -->
+      <article class="team-card reveal" data-dept="mind-wellness">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/5699456/pexels-photo-5699456.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Beth Cruchley, RP" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">MScOT, U of T. Certified CBT, CPT, ACT. Specializes in PTSD, anxiety, trauma, post-injury recovery. Co-instructor, U of T OT program. Avid runner.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Beth Cruchley, RP</h3>
+          <p class="card-role">Psychotherapist &amp; Occupational Therapist</p>
+          <p class="card-creds">MScOT, U of T &middot; CBT &middot; CPT &middot; ACT</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="mind-wellness">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Kristin Racine, RHN" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">Registered Holistic Nutritionist, Canadian School of Natural Nutrition. Specializes in autoimmune conditions, digestive health, nervous system support. Root-cause focused.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Kristin Racine, RHN</h3>
+          <p class="card-role">Holistic Nutritionist</p>
+          <p class="card-creds">RHN &middot; Canadian School of Natural Nutrition</p>
+        </div>
+      </article>
+
+      <article class="team-card reveal" data-dept="mind-wellness">
+        <div class="card-photo-wrap">
+          <img src="https://images.pexels.com/photos/4498151/pexels-photo-4498151.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop" alt="Gil Mesina" loading="lazy" />
+          <div class="card-overlay" aria-hidden="true">
+            <p class="bio-preview">10+ years coaching. 1000+ clients in 27 countries. Busy professionals specialty. Founder of Mighty Transformation. Father, dancer, traveller.</p>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-name">Gil Mesina</h3>
+          <p class="card-role">Weight Management &amp; Health Coach</p>
+          <p class="card-creds">Founder, Mighty Transformation &middot; 1000+ Clients</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- VALUES STRIP -->
+  <section class="values-strip" aria-label="Our values">
+    <div class="values-inner">
+      <div class="value-item reveal">"Evidence-Based."</div>
+      <div class="value-item reveal">"Collaborative."</div>
+      <div class="value-item reveal">"Person-Centered."</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="footer-logo">OCR</a>
+        <p class="footer-tagline">Rooted in Trust. Driven by Results.</p>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>145 Ossington Avenue, Toronto ON M6J 2Z6</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          <span>(647) 490-9873</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>info@ossingtonchiro.ca</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Services</p>
+        <ul class="footer-links">
+          <li><a href="services.html">Chiropractic</a></li>
+          <li><a href="services.html">Physiotherapy</a></li>
+          <li><a href="services.html">Massage Therapy</a></li>
+          <li><a href="services.html">Acupuncture</a></li>
+          <li><a href="services.html">Osteopathy</a></li>
+          <li><a href="services.html">Pelvic Health</a></li>
+          <li><a href="services.html">Psychotherapy</a></li>
+          <li><a href="services.html">Nutrition</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Clinic</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="services.html#fees">Fees</a></li>
+          <li><a href="book.html">Book</a></li>
+          <li><a href="about.html#join">Join Our Team</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Hours</p>
+        <div class="footer-hours">
+          <div class="hour-row"><span>Mon &ndash; Thu</span><span>8am &ndash; 8pm</span></div>
+          <div class="hour-row"><span>Friday</span><span>8am &ndash; 7pm</span></div>
+          <div class="hour-row"><span>Saturday</span><span>9am &ndash; 3pm</span></div>
+          <div class="hour-row"><span>Sunday</span><span>10am &ndash; 3pm</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2024 Ossington Chiropractic &amp; Rehabilitation</span>
+      <span>145 Ossington Avenue, Toronto ON M6J 2Z6</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    });
+
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+
+    // Department filter
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.team-card');
+
+    // Normalize data-dept values to tab filter values
+    function getCardDept(card) {
+      return card.getAttribute('data-dept');
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        const filter = btn.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          const dept = getCardDept(card);
+          if (filter === 'all' || dept === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 60 * (Array.from(revealEls).indexOf(entry.target) % 4));
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ossington Chiropractic & Rehabilitation | Toronto's Premier Wellness Clinic</title>
+<meta name="description" content="Ossington Village's most comprehensive multidisciplinary clinic since 2014. 14 specialists, 18 services, open 7 days a week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dark:#0B1C19;
+  --dark-2:#122620;
+  --cream:#F5F0E8;
+  --cream-2:#EDE8DF;
+  --gold:#B8935A;
+  --gold-lt:#D4B280;
+  --white:#FFFFFF;
+  --text:#1A1A1A;
+  --muted:#6B6B6B;
+  --border:#DDD8CF;
+  --nav-h:70px;
+  --radius:4px;
+  --transition:0.3s ease;
+  --shadow:0 4px 24px rgba(0,0,0,0.10);
+  --shadow-lg:0 12px 48px rgba(0,0,0,0.16);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;font-weight:400;color:var(--text);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;font-family:'Inter',sans-serif;border:none;background:none}
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;line-height:1.2;font-weight:600}
+h1{font-size:clamp(40px,6vw,80px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:clamp(18px,2.5vw,22px)}
+
+/* ─── UTILITIES ──────────────────────────────────────────── */
+.container{max-width:1240px;margin:0 auto;padding:0 32px}
+.section-tag{display:inline-block;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;padding:14px 28px;border-radius:var(--radius);transition:background var(--transition),color var(--transition),border-color var(--transition),transform var(--transition)}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--white);border:1px solid var(--gold)}
+.btn-gold:hover{background:var(--gold-lt);border-color:var(--gold-lt)}
+.btn-outline-gold{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn-outline-gold:hover{background:var(--gold);color:var(--white)}
+.btn-outline-white{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.60)}
+.btn-outline-white:hover{background:rgba(255,255,255,0.10);border-color:var(--white)}
+
+/* ─── REVEAL ANIMATION ──────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* ─── NAV ────────────────────────────────────────────────── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);background:var(--dark);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;transition:box-shadow var(--transition)}
+.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.30)}
+.nav__inner{width:100%;max-width:1240px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav__logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--gold);letter-spacing:0.02em;flex-shrink:0}
+.nav__links{display:flex;align-items:center;gap:32px}
+.nav__links a{font-family:'Inter',sans-serif;font-size:14px;font-weight:400;color:rgba(255,255,255,0.80);letter-spacing:0.01em;transition:color var(--transition);position:relative}
+.nav__links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform var(--transition);transform-origin:left}
+.nav__links a:hover,.nav__links a.active{color:var(--white)}
+.nav__links a:hover::after,.nav__links a.active::after{transform:scaleX(1)}
+.nav__cta{background:transparent;color:var(--gold);border:1px solid var(--gold);font-size:13px;font-weight:500;padding:10px 20px;border-radius:var(--radius);transition:background var(--transition),color var(--transition);white-space:nowrap;flex-shrink:0}
+.nav__cta:hover{background:var(--gold);color:var(--white)}
+.nav__hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav__hamburger span{display:block;width:24px;height:1.5px;background:var(--white);transition:transform var(--transition),opacity var(--transition)}
+
+/* ─── MOBILE MENU ───────────────────────────────────────── */
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;opacity:0;pointer-events:none;transition:opacity 0.35s ease}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu__close{position:absolute;top:20px;right:28px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mobile-menu__close svg{width:24px;height:24px;stroke:var(--white)}
+.mobile-menu a{font-family:'Playfair Display',serif;font-size:32px;font-weight:400;color:rgba(255,255,255,0.80);letter-spacing:0.01em;transition:color var(--transition)}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-menu__book{margin-top:8px}
+
+/* ─── HERO ───────────────────────────────────────────────── */
+.hero{position:relative;height:100vh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero__overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,28,25,.75) 0%,rgba(11,28,25,.55) 50%,rgba(11,28,25,.85) 100%);z-index:1}
+.hero__content{position:relative;z-index:2;text-align:center;padding:0 32px;max-width:900px}
+.hero__tag{display:inline-block;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.hero__title{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,80px);font-weight:600;color:var(--white);line-height:1.12;margin-bottom:24px}
+.hero__subtitle{font-family:'Inter',sans-serif;font-size:clamp(15px,1.8vw,19px);font-weight:300;color:rgba(255,255,255,0.75);max-width:540px;margin:0 auto 40px}
+.hero__ctas{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.hero__stats{position:absolute;bottom:0;left:0;right:0;z-index:2}
+.hero__stats-inner{display:flex;align-items:stretch;justify-content:center;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(11,28,25,0.55);border-top:1px solid rgba(184,147,90,0.20)}
+.hero__stat{flex:1;max-width:260px;padding:22px 24px;text-align:center;border-right:1px solid rgba(184,147,90,0.15)}
+.hero__stat:last-child{border-right:none}
+.hero__stat-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--gold);display:block;margin-bottom:4px}
+.hero__stat-label{font-family:'Inter',sans-serif;font-size:12px;font-weight:400;color:rgba(255,255,255,0.65);letter-spacing:0.04em}
+
+/* ─── TAGLINE STRIP ─────────────────────────────────────── */
+.tagline{background:var(--cream);padding:72px 32px;text-align:center}
+.tagline__quote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3vw,32px);color:var(--gold);margin-bottom:16px;font-weight:400}
+.tagline__sub{font-family:'Inter',sans-serif;font-size:15px;color:var(--muted);font-weight:300}
+
+/* ─── SERVICES PREVIEW ──────────────────────────────────── */
+.services{background:var(--cream);padding:100px 0}
+.services__header{text-align:center;margin-bottom:64px}
+.services__header h2{margin-bottom:0}
+.services__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-card{background:var(--white);border:1px solid var(--border);border-top:2px solid transparent;border-radius:var(--radius);padding:36px 32px;transition:border-color var(--transition),box-shadow var(--transition),transform var(--transition);cursor:default}
+.service-card:hover{border-top-color:var(--gold);box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+.service-card__icon{width:48px;height:48px;background:rgba(184,147,90,0.10);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.service-card__icon svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.service-card__name{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--text);margin-bottom:10px}
+.service-card__desc{font-family:'Inter',sans-serif;font-size:14px;color:var(--muted);font-weight:300;line-height:1.60;margin-bottom:20px}
+.service-card__link{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--gold);letter-spacing:0.02em;display:inline-flex;align-items:center;gap:6px;transition:gap var(--transition)}
+.service-card:hover .service-card__link{gap:10px}
+.services__cta{text-align:center;margin-top:56px}
+
+/* ─── ABOUT SPLIT ───────────────────────────────────────── */
+.about-split{background:var(--white);display:grid;grid-template-columns:1fr 1fr}
+.about-split__img{position:relative;overflow:hidden;min-height:580px}
+.about-split__img img{width:100%;height:100%;object-fit:cover;display:block}
+.about-split__text{padding:80px 72px;display:flex;flex-direction:column;justify-content:center}
+.about-split__text h2{margin-bottom:24px;color:var(--text)}
+.about-split__text p{font-size:15px;color:var(--muted);font-weight:300;line-height:1.75;margin-bottom:32px}
+.about-split__pullquote{border-left:2px solid var(--gold);padding-left:24px;margin-bottom:36px}
+.about-split__pullquote p{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:var(--text);margin-bottom:8px;line-height:1.55}
+.about-split__pullquote cite{font-family:'Inter',sans-serif;font-size:12px;color:var(--gold);font-weight:500;font-style:normal;letter-spacing:0.06em;text-transform:uppercase}
+
+/* ─── STATS ROW ─────────────────────────────────────────── */
+.stats{background:var(--dark);padding:90px 0}
+.stats__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stats__item{text-align:center;padding:0 32px;border-right:1px solid rgba(184,147,90,0.15)}
+.stats__item:last-child{border-right:none}
+.stats__num{font-family:'Playfair Display',serif;font-size:clamp(48px,5vw,72px);font-weight:600;color:var(--gold);display:block;line-height:1}
+.stats__label{font-family:'Inter',sans-serif;font-size:14px;font-weight:400;color:rgba(255,255,255,0.60);margin-top:12px;display:block;letter-spacing:0.04em}
+
+/* ─── TEAM PREVIEW ──────────────────────────────────────── */
+.team{background:var(--cream);padding:100px 0}
+.team__header{text-align:center;margin-bottom:64px}
+.team__header h2{margin-bottom:0}
+.team__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.team-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:box-shadow var(--transition),transform var(--transition)}
+.team-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.team-card__img{aspect-ratio:2/3;overflow:hidden}
+.team-card__img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
+.team-card:hover .team-card__img img{transform:scale(1.04)}
+.team-card__info{padding:22px 20px}
+.team-card__name{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--text);margin-bottom:5px}
+.team-card__role{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--gold);margin-bottom:4px;letter-spacing:0.02em}
+.team-card__cred{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);font-weight:300}
+.team__cta{text-align:center;margin-top:56px}
+
+/* ─── TESTIMONIALS ──────────────────────────────────────── */
+.testimonials{background:var(--white);padding:100px 0}
+.testimonials__header{text-align:center;margin-bottom:64px}
+.testimonials__header h2{margin-bottom:0}
+.testimonials__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testimonial-card{background:var(--cream);border:1px solid var(--border);border-radius:var(--radius);padding:40px 32px;display:flex;flex-direction:column;gap:16px}
+.testimonial-card__stars{display:flex;gap:4px}
+.testimonial-card__stars svg{width:16px;height:16px;fill:var(--gold)}
+.testimonial-card__quote-mark{font-family:'Playfair Display',serif;font-size:72px;line-height:0.5;color:var(--gold);opacity:0.35;margin-bottom:8px;display:block}
+.testimonial-card__text{font-family:'Inter',sans-serif;font-style:italic;font-size:15px;color:var(--text);font-weight:300;line-height:1.70;flex:1}
+.testimonial-card__author{margin-top:8px}
+.testimonial-card__author-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--text);display:block;margin-bottom:3px}
+.testimonial-card__author-detail{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);font-weight:400}
+
+/* ─── NEW SERVICES CALLOUT ──────────────────────────────── */
+.new-services{background:var(--dark-2);border-top:1px solid rgba(184,147,90,0.18);border-bottom:1px solid rgba(184,147,90,0.18);padding:80px 0}
+.new-services__inner{display:flex;align-items:center;justify-content:space-between;gap:48px}
+.new-services__text h2{font-size:clamp(26px,3.5vw,40px);color:var(--white);margin-bottom:16px}
+.new-services__text p{font-family:'Inter',sans-serif;font-size:15px;color:rgba(255,255,255,0.65);font-weight:300;max-width:520px;line-height:1.70;margin-bottom:24px}
+.new-services__pills{display:flex;gap:12px;flex-wrap:wrap}
+.new-services__pill{font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(184,147,90,0.40);padding:7px 16px;border-radius:100px}
+.new-services__action{flex-shrink:0}
+
+/* ─── BOOKING CTA ───────────────────────────────────────── */
+.booking-cta{position:relative;padding:120px 32px;text-align:center;overflow:hidden}
+.booking-cta__bg{position:absolute;inset:0;background-image:url('https://images.pexels.com/photos/3757954/pexels-photo-3757954.jpeg?auto=compress&cs=tinysrgb&w=1920');background-size:cover;background-position:center;z-index:0}
+.booking-cta__overlay{position:absolute;inset:0;background:rgba(11,28,25,0.75);z-index:1}
+.booking-cta__content{position:relative;z-index:2}
+.booking-cta__content h2{font-size:clamp(30px,4vw,52px);color:var(--white);margin-bottom:16px}
+.booking-cta__content p{font-family:'Inter',sans-serif;font-size:16px;color:rgba(255,255,255,0.70);font-weight:300;margin-bottom:36px;max-width:440px;margin-left:auto;margin-right:auto}
+.booking-cta__actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px}
+.booking-cta__phone{font-family:'Inter',sans-serif;font-size:14px;color:rgba(255,255,255,0.60);margin-top:20px;letter-spacing:0.02em}
+.booking-cta__phone a{color:rgba(255,255,255,0.80);transition:color var(--transition)}
+.booking-cta__phone a:hover{color:var(--gold)}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+.footer{background:var(--dark);padding:80px 0 0}
+.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;padding-bottom:64px}
+.footer__brand .footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--gold);margin-bottom:14px}
+.footer__brand .footer-tagline{font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.65;margin-bottom:24px;max-width:240px}
+.footer__contact{display:flex;flex-direction:column;gap:10px}
+.footer__contact-item{display:flex;align-items:flex-start;gap:10px;font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.60);font-weight:300;line-height:1.5}
+.footer__contact-item svg{width:15px;height:15px;stroke:var(--gold);flex-shrink:0;margin-top:2px}
+.footer__col h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--white);margin-bottom:20px}
+.footer__col ul{display:flex;flex-direction:column;gap:11px}
+.footer__col ul li a{font-family:'Inter',sans-serif;font-size:13px;font-weight:300;color:rgba(255,255,255,0.55);transition:color var(--transition)}
+.footer__col ul li a:hover{color:var(--white)}
+.footer__hours ul{gap:8px}
+.footer__hours ul li{font-family:'Inter',sans-serif;font-size:13px;font-weight:300;color:rgba(255,255,255,0.55);display:flex;justify-content:space-between;gap:12px}
+.footer__hours ul li span:first-child{color:rgba(255,255,255,0.75)}
+.footer__bottom{border-top:1px solid rgba(255,255,255,0.07);padding:20px 0}
+.footer__bottom-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer__bottom p{font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.35);font-weight:300}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:1024px){
+  .services__grid{grid-template-columns:repeat(2,1fr)}
+  .team__grid{grid-template-columns:repeat(2,1fr)}
+  .testimonials__grid{grid-template-columns:1fr 1fr}
+  .testimonials__grid .testimonial-card:last-child{grid-column:1/-1;max-width:480px;margin:0 auto}
+  .about-split__text{padding:60px 48px}
+  .footer__grid{grid-template-columns:1fr 1fr;gap:40px}
+  .stats__grid{grid-template-columns:repeat(2,1fr);gap:40px 0}
+  .stats__item{border-right:none;padding:20px 0}
+  .stats__item:nth-child(odd){border-right:1px solid rgba(184,147,90,0.15)}
+  .new-services__inner{flex-direction:column;text-align:center}
+  .new-services__pills{justify-content:center}
+}
+@media(max-width:768px){
+  .container{padding:0 20px}
+  .nav__links,.nav__cta{display:none}
+  .nav__hamburger{display:flex}
+  .nav__inner{padding:0 20px}
+  .hero__stats-inner{flex-wrap:wrap}
+  .hero__stat{min-width:50%;border-right:none;border-bottom:1px solid rgba(184,147,90,0.12)}
+  .hero__stat:nth-child(odd){border-right:1px solid rgba(184,147,90,0.12)}
+  .hero__stat:last-child,.hero__stat:nth-last-child(2){border-bottom:none}
+  .services{padding:72px 0}
+  .services__grid{grid-template-columns:1fr}
+  .about-split{grid-template-columns:1fr}
+  .about-split__img{min-height:320px}
+  .about-split__text{padding:48px 20px}
+  .stats{padding:64px 0}
+  .stats__grid{grid-template-columns:1fr 1fr}
+  .stats__item{border-right:none;padding:24px 16px}
+  .stats__item:nth-child(odd){border-right:1px solid rgba(184,147,90,0.15)}
+  .team{padding:72px 0}
+  .team__grid{grid-template-columns:1fr 1fr;gap:16px}
+  .testimonials{padding:72px 0}
+  .testimonials__grid{grid-template-columns:1fr}
+  .testimonials__grid .testimonial-card:last-child{grid-column:auto;max-width:100%}
+  .footer__grid{grid-template-columns:1fr;gap:36px}
+  .footer__bottom-inner{flex-direction:column;text-align:center;gap:8px}
+  h2{font-size:clamp(28px,7vw,40px)}
+}
+@media(max-width:480px){
+  .hero__ctas{flex-direction:column;align-items:stretch}
+  .hero__ctas .btn{justify-content:center}
+  .team__grid{grid-template-columns:1fr}
+  .stats__grid{grid-template-columns:1fr}
+  .stats__item{border-right:none}
+  .stats__item:nth-child(odd){border-right:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="main-nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">OCR</a>
+    <ul class="nav__links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="book.html">Book</a></li>
+    </ul>
+    <a href="https://ossingtonchiro.janeapp.com/" target="_blank" rel="noopener" class="nav__cta">Book Online &rarr;</a>
+    <div class="nav__hamburger" id="hamburger" aria-label="Open menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-menu__close" id="mobile-close" role="button" tabindex="0" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </div>
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="team.html">Team</a>
+  <a href="about.html">About</a>
+  <a href="book.html">Book</a>
+  <a href="https://ossingtonchiro.janeapp.com/" target="_blank" rel="noopener" class="btn btn-gold mobile-menu__book">Book Online &rarr;</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero__video" autoplay muted loop playsinline poster="https://images.pexels.com/photos/3760137/pexels-photo-3760137.jpeg?auto=compress&cs=tinysrgb&w=1920" aria-hidden="true">
+    <source src="https://videos.pexels.com/video-files/3760138/3760138-hd_1920_1080_24fps.mp4" type="video/mp4">
+    <source src="https://videos.pexels.com/video-files/3760138/3760138-hd_1280_720_24fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <span class="hero__tag">Toronto's Premier Wellness Clinic</span>
+    <h1 class="hero__title">Your health, in hands&nbsp;you can trust.</h1>
+    <p class="hero__subtitle">14 specialists. 18 services. One address in the heart of Ossington Village.</p>
+    <div class="hero__ctas">
+      <a href="https://ossingtonchiro.janeapp.com/" target="_blank" rel="noopener" class="btn btn-gold">Book an Appointment</a>
+      <a href="services.html" class="btn btn-outline-white">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero__stats">
+    <div class="hero__stats-inner">
+      <div class="hero__stat">
+        <span class="hero__stat-num">14+</span>
+        <span class="hero__stat-label">Practitioners</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">18+</span>
+        <span class="hero__stat-label">Services</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">Open 7 Days</span>
+        <span class="hero__stat-label">Every Week</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">Est. 2014</span>
+        <span class="hero__stat-label">Ossington Village</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINE STRIP -->
+<section class="tagline reveal">
+  <div class="container">
+    <p class="tagline__quote">&ldquo;Rooted in Trust. Driven by Results.&rdquo;</p>
+    <p class="tagline__sub">Ossington Village&rsquo;s most comprehensive multidisciplinary clinic since 2014.</p>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="services">
+  <div class="container">
+    <div class="services__header reveal">
+      <span class="section-tag">What We Offer</span>
+      <h2>Every aspect of your wellness, covered.</h2>
+    </div>
+    <div class="services__grid">
+
+      <!-- Chiropractic Care -->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C12 2 8 5.5 8 9.5a4 4 0 0 0 8 0C16 5.5 12 2 12 2Z"/>
+            <path d="M8 13.5c-2.5 1-4 2.5-4 4.5v1h16v-1c0-2-1.5-3.5-4-4.5"/>
+            <line x1="12" y1="13.5" x2="12" y2="19"/>
+          </svg>
+        </div>
+        <h3 class="service-card__name">Chiropractic Care</h3>
+        <p class="service-card__desc">Evidence-based spinal assessment and adjustments to relieve pain, restore mobility, and improve your quality of life.</p>
+        <a href="services.html" class="service-card__link">Learn more &rarr;</a>
+      </div>
+
+      <!-- Physiotherapy -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="4" r="2"/>
+            <path d="M9 8h6l1 5h-3v7h-2v-7H8l1-5Z"/>
+            <path d="M7 12c-2 .5-3 1.5-3 3"/>
+            <path d="M17 12c2 .5 3 1.5 3 3"/>
+          </svg>
+        </div>
+        <h3 class="service-card__name">Physiotherapy</h3>
+        <p class="service-card__desc">Targeted rehabilitation programs addressing injury recovery, chronic pain, post-surgery rehab, and movement dysfunction.</p>
+        <a href="services.html" class="service-card__link">Learn more &rarr;</a>
+      </div>
+
+      <!-- Registered Massage Therapy -->
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 17c2-4 4-6 8-6s6 2 8 6"/>
+            <path d="M6 11c0-2 1.5-4 4-5"/>
+            <path d="M18 11c0-2-1.5-4-4-5"/>
+            <path d="M9 21h6"/>
+            <path d="M12 18v3"/>
+          </svg>
+        </div>
+        <h3 class="service-card__name">Registered Massage Therapy</h3>
+        <p class="service-card__desc">Deep tissue, Swedish, and therapeutic massage by registered therapists to reduce tension and accelerate recovery.</p>
+        <a href="services.html" class="service-card__link">Learn more &rarr;</a>
+      </div>
+
+      <!-- Acupuncture -->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <path d="M9 5l3-3 3 3"/>
+            <circle cx="12" cy="12" r="2"/>
+            <path d="M7 12H5M19 12h-2"/>
+          </svg>
+        </div>
+        <h3 class="service-card__name">Acupuncture</h3>
+        <p class="service-card__desc">Traditional Chinese acupuncture and contemporary dry needling to address pain, inflammation, and systemic health concerns.</p>
+        <a href="services.html" class="service-card__link">Learn more &rarr;</a>
+      </div>
+
+      <!-- Pelvic Health Physio -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <h3 class="service-card__name">Pelvic Health Physiotherapy</h3>
+        <p class="service-card__desc">Specialized internal and external physiotherapy for pelvic floor conditions, prenatal care, and postpartum recovery.</p>
+        <a href="services.html" class="service-card__link">Learn more &rarr;</a>
+      </div>
+
+      <!-- Psychotherapy -->
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M8 12c-3 1-5 3-5 5v1h18v-1c0-2-2-4-5-5"/>
+            <path d="M10 14l2 2 2-2"/>
+          </svg>
+        </div>
+        <h3 class="service-card__name">Psychotherapy</h3>
+        <p class="service-card__desc">Compassionate, evidence-based mental health support addressing anxiety, depression, trauma, and life transitions.</p>
+        <a href="services.html" class="service-card__link">Learn more &rarr;</a>
+      </div>
+
+    </div>
+    <div class="services__cta reveal">
+      <a href="services.html" class="btn btn-outline-gold">View all 18 services &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SPLIT -->
+<section class="about-split">
+  <div class="about-split__img">
+    <img src="https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&dpr=2" alt="Wellness practitioner in a consultation room" loading="lazy">
+  </div>
+  <div class="about-split__text reveal">
+    <span class="section-tag">About OCR</span>
+    <h2>Built differently, from day one.</h2>
+    <p>Dr. Glenn Paul Uy founded OCR in April 2014 as a home-based practice in Ossington Village. What started with one chiropractor and a vision for collaborative, personalized care has grown into a 14-specialist multidisciplinary clinic trusted by thousands of Torontonians. Our model is simple: bring the right experts together, and let the results speak.</p>
+    <div class="about-split__pullquote">
+      <p>&ldquo;We wanted people to have access to every kind of care they need, all in one trusted place.&rdquo;</p>
+      <cite>Dr. Glenn Paul Uy, DC &mdash; Founder</cite>
+    </div>
+    <a href="about.html" class="btn btn-outline-gold">Our Story &rarr;</a>
+  </div>
+</section>
+
+<!-- STATS ROW -->
+<section class="stats reveal">
+  <div class="container">
+    <div class="stats__grid">
+      <div class="stats__item">
+        <span class="stats__num">14+</span>
+        <span class="stats__label">Practitioners</span>
+      </div>
+      <div class="stats__item">
+        <span class="stats__num">18+</span>
+        <span class="stats__label">Services Offered</span>
+      </div>
+      <div class="stats__item">
+        <span class="stats__num">2014</span>
+        <span class="stats__label">Year Founded</span>
+      </div>
+      <div class="stats__item">
+        <span class="stats__num">7</span>
+        <span class="stats__label">Days a Week</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM PREVIEW -->
+<section class="team">
+  <div class="container">
+    <div class="team__header reveal">
+      <span class="section-tag">Our Practitioners</span>
+      <h2>Meet the people who&rsquo;ll get you better.</h2>
+    </div>
+    <div class="team__grid">
+
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-card__img">
+          <img src="https://images.pexels.com/photos/5327656/pexels-photo-5327656.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&dpr=2" alt="Dr. Glenn Paul Uy, Chiropractor and Owner of OCR" loading="lazy">
+        </div>
+        <div class="team-card__info">
+          <p class="team-card__name">Dr. Glenn Paul Uy</p>
+          <p class="team-card__role">Chiropractor &amp; Owner</p>
+          <p class="team-card__cred">DC, Founder &mdash; Est. 2014</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-card__img">
+          <img src="https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&dpr=2" alt="Dr. Daniel Birch, Chiropractor at OCR" loading="lazy">
+        </div>
+        <div class="team-card__info">
+          <p class="team-card__name">Dr. Daniel Birch</p>
+          <p class="team-card__role">Chiropractor</p>
+          <p class="team-card__cred">DC, Active Release &amp; Graston Certified</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-card__img">
+          <img src="https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&dpr=2" alt="Diane Kim, Physiotherapist at OCR" loading="lazy">
+        </div>
+        <div class="team-card__info">
+          <p class="team-card__name">Diane Kim</p>
+          <p class="team-card__role">Physiotherapist</p>
+          <p class="team-card__cred">MScPT, Pelvic Health Certified</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-4">
+        <div class="team-card__img">
+          <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&dpr=2" alt="Ronald Boado, RMT and FST Specialist at OCR" loading="lazy">
+        </div>
+        <div class="team-card__info">
+          <p class="team-card__name">Ronald Boado</p>
+          <p class="team-card__role">RMT &amp; FST Specialist</p>
+          <p class="team-card__cred">RMT, Fascial Stretch Therapy Certified</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="team__cta reveal">
+      <a href="team.html" class="btn btn-outline-gold">Meet the full team &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials__header reveal">
+      <span class="section-tag">Patient Stories</span>
+      <h2>Real results. Real people.</h2>
+    </div>
+    <div class="testimonials__grid">
+
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+        </div>
+        <span class="testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testimonial-card__text">I came in with chronic lower back pain I&rsquo;d dealt with for years. Six sessions with Dr. Uy and I&rsquo;m pain-free and back running. The whole team is exceptional &mdash; knowledgeable, warm, and they actually listen.</p>
+        <div class="testimonial-card__author">
+          <span class="testimonial-card__author-name">Sarah M.</span>
+          <span class="testimonial-card__author-detail">Chiropractic Patient</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+        </div>
+        <span class="testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testimonial-card__text">The pelvic health physiotherapy at OCR completely changed my life postpartum. Diane is brilliant and made me feel completely at ease with something very personal. I can&rsquo;t recommend this clinic enough.</p>
+        <div class="testimonial-card__author">
+          <span class="testimonial-card__author-name">Jamie L.</span>
+          <span class="testimonial-card__author-detail">Physiotherapy Patient</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l1.85 3.74L14 5.5l-3 2.92.7 4.08L8 10.25 4.3 12.5l.7-4.08L2 5.5l4.15-.76L8 1z"/></svg>
+        </div>
+        <span class="testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testimonial-card__text">Ronald&rsquo;s RMT sessions are unlike anything I&rsquo;ve experienced. 20+ years of expertise and it shows. The whole clinic has an energy that makes you want to come back.</p>
+        <div class="testimonial-card__author">
+          <span class="testimonial-card__author-name">David T.</span>
+          <span class="testimonial-card__author-detail">Massage Therapy Patient</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEW SERVICES CALLOUT -->
+<section class="new-services">
+  <div class="container">
+    <div class="new-services__inner reveal">
+      <div class="new-services__text">
+        <span class="section-tag">Expanding Our Care</span>
+        <h2>Now offering two powerful new services.</h2>
+        <p>OCR is proud to expand its multidisciplinary offering with Holistic Nutrition and Manual Osteopathy &mdash; two deeply integrative disciplines that complement our existing care model and address root-cause health concerns from the inside out.</p>
+        <div class="new-services__pills">
+          <span class="new-services__pill">Holistic Nutrition</span>
+          <span class="new-services__pill">Manual Osteopathy</span>
+        </div>
+      </div>
+      <div class="new-services__action">
+        <a href="https://ossingtonchiro.janeapp.com/" target="_blank" rel="noopener" class="btn btn-gold">Book Now &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="booking-cta">
+  <div class="booking-cta__bg" role="img" aria-label="Calm, professional wellness clinic interior"></div>
+  <div class="booking-cta__overlay"></div>
+  <div class="booking-cta__content reveal">
+    <h2>Ready to feel better?</h2>
+    <p>Join thousands of Torontonians who trust OCR for their health. Book online in minutes, or give us a call.</p>
+    <div class="booking-cta__actions">
+      <a href="https://ossingtonchiro.janeapp.com/" target="_blank" rel="noopener" class="btn btn-gold">Book Online &rarr;</a>
+    </div>
+    <p class="booking-cta__phone">or call <a href="tel:6474909873">(647) 490-9873</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+
+      <div class="footer__brand">
+        <div class="footer-logo">OCR</div>
+        <p class="footer-tagline">Rooted in Trust. Driven by Results.</p>
+        <div class="footer__contact">
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            <span>145 Ossington Avenue, Toronto ON</span>
+          </div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <a href="tel:6474909873" style="color:inherit;">(647) 490-9873</a>
+          </div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <a href="mailto:info@ossingtonchiro.ca" style="color:inherit;">info@ossingtonchiro.ca</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Chiropractic Care</a></li>
+          <li><a href="services.html">Physiotherapy</a></li>
+          <li><a href="services.html">Registered Massage Therapy</a></li>
+          <li><a href="services.html">Acupuncture</a></li>
+          <li><a href="services.html">Pelvic Health Physio</a></li>
+          <li><a href="services.html">Psychotherapy</a></li>
+          <li><a href="services.html">Holistic Nutrition</a></li>
+          <li><a href="services.html">Manual Osteopathy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Clinic</h4>
+        <ul>
+          <li><a href="about.html">About OCR</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="book.html">Fees &amp; Insurance</a></li>
+          <li><a href="book.html">Book Online</a></li>
+          <li><a href="about.html">Join Our Team</a></li>
+          <li><a href="about.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__hours">
+        <h4>Hours</h4>
+        <ul>
+          <li><span>Mon &ndash; Thu</span><span>8am &ndash; 8pm</span></li>
+          <li><span>Friday</span><span>8am &ndash; 7pm</span></li>
+          <li><span>Saturday</span><span>9am &ndash; 3pm</span></li>
+          <li><span>Sunday</span><span>10am &ndash; 3pm</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <div class="footer__bottom-inner">
+        <p>&copy; 2024 Ossington Chiropractic &amp; Rehabilitation &middot; 145 Ossington Avenue, Toronto ON</p>
+        <p>Designed with care for our patients.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav = document.getElementById('main-nav');
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var mobileClose = document.getElementById('mobile-close');
+
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 10){
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }, {passive:true});
+
+  function openMenu(){
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    mobileClose.focus();
+  }
+
+  function closeMenu(){
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+    hamburger.focus();
+  }
+
+  hamburger.addEventListener('click', openMenu);
+  hamburger.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openMenu(); }});
+  mobileClose.addEventListener('click', closeMenu);
+  mobileClose.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); closeMenu(); }});
+
+  mobileMenu.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && mobileMenu.classList.contains('open')){ closeMenu(); }
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(function(el){
+    observer.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
